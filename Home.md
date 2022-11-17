@@ -222,3 +222,15 @@ An instance of this class can be passed to the second parameter of the `Bulk_Tas
 ```php
 $bulk_task = new \Alley\WP_Bulk_Task\Bulk_Task( 'example_command', new MyCustomProgress() );
 ```
+
+## Elasticsearch
+
+If your site is using a plugin to offload queries to Elasticsearch, such as [SearchPress](https://github.com/alleyinteractive/searchpress), [WordPress VIP Enterprise Search](https://docs.wpvip.com/technical-references/enterprise-search/), or [ElasticPress](https://www.elasticpress.io/), you will need to disable the query integration before running a bulk task to ensure that the queries are run directly against the database. If you fail to do so and run a query that is offloaded to Elasticsearch, the ID-based pagination will fail, causing the task to run in an infinite loop.
+
+### Disabling VIP Enterprise Search and ElasticPress Integration
+
+Add the following before running your bulk task:
+
+```php
+add_filter( 'ep_skip_query_integration', '__return_true' );
+```
