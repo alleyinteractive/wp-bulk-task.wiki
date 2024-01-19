@@ -19,9 +19,21 @@ Then declare a new bulk task with a unique key and run it with `WP_Query` search
 ```php
 (new \Alley\WP_Bulk_Task\Bulk_Task( 'my-unique-key' ))->run(
     [ 'post_type' => 'post' ],
-    function( $post ) {
+    function( WP_Post $post ) {
         // Do something with the post object here.
     }
+);
+```
+
+You can also declare a new bulk task with a unique key and run it with `WP_Term_Query` search/filter params and a callback for each term:
+
+```php
+(new \Alley\WP_Bulk_Task\Bulk_Task( 'my-unique-key' ))->run(
+    [ 'taxonomy' => 'category' ],
+    function( WP_Term $term ) {
+        // Do something with the term object here.
+    },
+    'wp_term'
 );
 ```
 
@@ -234,3 +246,5 @@ Add the following before running your bulk task:
 ```php
 add_filter( 'ep_skip_query_integration', '__return_true' );
 ```
+
+Since [version 0.2.1](https://github.com/alleyinteractive/wp-bulk-task/releases/tag/v0.2.1), this is handled by default.
